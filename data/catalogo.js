@@ -247,6 +247,40 @@ window.EE_CATALOGO = [
     pen: 370, usd: 110, buyers: 10   /* ← precio fijado en dólares: $110 USD · S/ 370 */
   },
 
+  /* ── Geotecnia · PLAXIS (Bentley · Seequent) ── */
+  {
+    llave: "plaxis-2d",
+    lista: { cat: "Geotecnia", icon: "ti-stack-2", versions: "2D · Ultimate", ac: "#e4572e", url: "https://t.me/+xT9picqsAUI5MDAx" },
+    // gratis: true,   /* ← QUITA las dos barras para ponerlo GRATIS · vuelve a ponerlas para cobrar */
+    nombre: "PLAXIS 2D 2026.1", color: "#e4572e", familia: "plaxis-2d",
+    categoria: "Geotecnia · Elementos finitos", dev: "Bentley Systems · Seequent",
+    desc: "Análisis geotécnico por elementos finitos en 2D, edición Ultimate (la más completa): deformación y estabilidad de suelos y rocas, flujo de agua, consolidación, análisis dinámico y térmico.",
+    ficha: [["Versión","2026.1"],["Edición","Ultimate (máximo nivel)"],["Desarrollador","Bentley · Seequent"],["Sistema","Windows 64 bits"]],
+    badges: ["Ultimate","MEF 2D","Dinámico"],
+    version: "2026.1",
+    novedades: [["Excavaciones","Por etapas constructivas"],["Taludes","Reducción phi-c"],["Flujo","Acoplado con deformación"],["Dinámico","Sismo y vibraciones"]],
+    nBadges: ["Ultimate","Modelos avanzados de suelo","Térmico"],
+    web: "https://www.bentley.com/products/plaxis-2d",
+    rating: 4.9, resenas: 18,
+    pen: 605, usd: 180, buyers: 2   /* ← precio fijado en dólares: $180 USD · S/ 605 */
+  },
+  {
+    llave: "plaxis-3d",
+    lista: { cat: "Geotecnia", icon: "ti-3d-cube-sphere", versions: "3D · Ultimate", ac: "#c2410c", url: "https://t.me/+xT9picqsAUI5MDAx" },
+    // gratis: true,   /* ← QUITA las dos barras para ponerlo GRATIS · vuelve a ponerlas para cobrar */
+    nombre: "PLAXIS 3D 2026.1", color: "#c2410c", familia: "plaxis-3d",
+    categoria: "Geotecnia · Elementos finitos", dev: "Bentley Systems · Seequent",
+    desc: "Análisis geotécnico por elementos finitos en 3D, edición Ultimate (la más completa): excavaciones, túneles, cimentaciones y pilotes, con flujo de agua, dinámica y efectos térmicos.",
+    ficha: [["Versión","2026.1"],["Edición","Ultimate (máximo nivel)"],["Desarrollador","Bentley · Seequent"],["Sistema","Windows 64 bits"]],
+    badges: ["Ultimate","MEF 3D","Dinámico"],
+    version: "2026.1",
+    novedades: [["Modelado","Geometría 3D y CAD"],["Cimentaciones","Pilotes y losas"],["Túneles","Excavación por etapas"],["Dinámico","Sismo y vibraciones"]],
+    nBadges: ["Ultimate","Modelos avanzados de suelo","Térmico"],
+    web: "https://www.bentley.com/products/plaxis-3d",
+    rating: 4.9, resenas: 16,
+    pen: 605, usd: 180, buyers: 2   /* ← precio fijado en dólares: $180 USD · S/ 605 */
+  },
+
   /* ════ ESTRUCTURAL · CSI ════ */
   {
     llave: "etabs-22",
@@ -447,7 +481,7 @@ window.EE_CATALOGO = [
     llave: "idea-statica",
     lista: { cat: "Estructural", icon: "ti-link", versions: "Conexiones · CBFEM", ac: "#6fb8ff", url: "https://t.me/+xT9picqsAUI5MDAx" },
     gratis: true,    /* ← QUITA las dos barras para ponerlo GRATIS · vuelve a ponerlas para cobrar */
-    nombre: "IDEA StatiCa", color: "#6fb8ff",
+    nombre: "IDEA StatiCa 25", color: "#6fb8ff",
     categoria: "Conexiones de acero", dev: "IDEA StatiCa (Chequia)",
     desc: "Diseño y verificación de conexiones de acero y detalles de concreto con el método CBFEM, sin límites de topología.",
     ficha: [["Tipo","Conexiones"],["Desarrollador","IDEA StatiCa"],["Método","CBFEM"],["Sistema","Windows 64 bits"]],
@@ -458,6 +492,58 @@ window.EE_CATALOGO = [
     web: "https://www.ideastatica.com",
     rating: 5.0, resenas: 50,
     pen: 199, buyers: 10            /* ← EDITA: solo soles */
+  },
+  {
+    llave: "idea-statica-2026",
+    lista: { cat: "Estructural", icon: "ti-link", versions: "Conexiones · Versión 26.1", ac: "#6fb8ff", url: "https://t.me/+xT9picqsAUI5MDAx" },
+    // gratis: true,   /* ← QUITA las dos barras para ponerlo GRATIS · vuelve a ponerlas para cobrar */
+    nombre: "IDEA StatiCa 2026", color: "#6fb8ff",
+    categoria: "Conexiones de acero", dev: "IDEA StatiCa (Chequia)",
+    desc: "La versión más reciente: diseño y verificación de conexiones de acero, anclajes y detalles de concreto con el método CBFEM, ahora con app de estabilidad (GMNIA).",
+    ficha: [["Versión","26.1"],["Desarrollador","IDEA StatiCa"],["Método","CBFEM"],["Sistema","Windows 64 bits"]],
+    badges: ["Nuevo","CBFEM","Anclajes"],
+    version: "26.1",
+    novedades: [["Anclajes","Diseño con ecuaciones y normas"],["Detail 3D","Estribos cerrados · metrado"],["Estabilidad","Pandeo lineal y GMNIA"],["Normas","CSA A23.3:24"]],
+    vNota: "Versión 26.1, publicada el 21 de octubre de 2026",
+    nBadges: ["AISC · EC3","Acero y concreto","Reportes"],
+    webNovedades: "https://www.ideastatica.com/support-center/release-notes/release-notes-idea-statica-26-1",
+    web: "https://www.ideastatica.com",
+    rating: 4.9, resenas: 14,
+    pen: 315, usd: 99, buyers: 2   /* ← precio fijado en dólares: $99 USD · S/ 315 */
+  },
+
+  /* ── Bentley · Prota ── */
+  {
+    llave: "staad-pro-2026",
+    lista: { cat: "Estructural", icon: "ti-building-factory-2", versions: "Pórticos · Edificios · Industrial", ac: "#0a7bd6", url: "https://t.me/+xT9picqsAUI5MDAx" },
+    // gratis: true,   /* ← QUITA las dos barras para ponerlo GRATIS · vuelve a ponerlas para cobrar */
+    nombre: "STAAD.Pro 2026", color: "#0a7bd6",
+    categoria: "Estructuras · Análisis y diseño", dev: "Bentley Systems (EE. UU.)",
+    desc: "Análisis y diseño estructural de pórticos, edificios, naves industriales y torres en acero, concreto, madera y aluminio, con más de 90 normas internacionales.",
+    ficha: [["Versión","2026 (26.00.01)"],["Edición","Advanced (máximo nivel)"],["Desarrollador","Bentley Systems"],["Sistema","Windows 64 bits"]],
+    badges: ["Advanced","Acero y concreto","Normas internacionales"],
+    version: "2026",
+    novedades: [["Análisis","Estático · dinámico · no lineal"],["Diseño","Acero · concreto · madera"],["Normas","AISC · ACI · Eurocódigo"],["BIM","Enlace con Revit y Tekla"]],
+    nBadges: ["Advanced","Pushover","Reportes"],
+    web: "https://www.bentley.com/software/staad-pro/",
+    rating: 4.8, resenas: 20,
+    pen: 840, usd: 250, buyers: 2   /* ← precio fijado en dólares: $250 USD · S/ 840 */
+  },
+  {
+    llave: "protastructure-2027",
+    lista: { cat: "Estructural", icon: "ti-building", versions: "Edificios · Concreto · BIM", ac: "#ff4f5a", url: "https://t.me/+xT9picqsAUI5MDAx" },
+    // gratis: true,   /* ← QUITA las dos barras para ponerlo GRATIS · vuelve a ponerlas para cobrar */
+    nombre: "ProtaStructure 2027", color: "#ff4f5a",
+    categoria: "Estructuras · Edificios", dev: "Prota Software (Turquía)",
+    desc: "Modelado, análisis y diseño de edificios de concreto armado y acero en un solo programa, con planos y detalles automáticos y flujo BIM.",
+    ficha: [["Versión","2027 (v10.0.157)"],["Desarrollador","Prota Software"],["Enfoque","Edificios · concreto y acero"],["Sistema","Windows 64 bits"]],
+    badges: ["Nuevo","Concreto y acero","BIM"],
+    version: "2027",
+    novedades: [["Acero conformado","AISI S100 · EN 1993-1-3"],["Análisis","Motor 4× más rápido"],["ETABS","Importación/exportación renovada"],["Muros","Elementos de borde ACI 318-19"]],
+    nBadges: ["Planos automáticos","Reportes PDF","Escaleras helicoidales"],
+    web: "https://protasoftware.com",
+    rating: 4.8, resenas: 15,
+    pen: 640, usd: 190, buyers: 2   /* ← precio fijado en dólares: $190 USD · S/ 640 */
   },
 
   /* ════ ESTRUCTURAL · MIDAS ════ */
