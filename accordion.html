@@ -262,6 +262,55 @@ body {
 .panel { border-radius: 13px; border: 1px solid rgba(255,255,255,.16); transition: flex var(--dur) var(--ease), filter var(--dur) var(--ease), border-color .25s, box-shadow .25s; }
 .panel:not(.active):hover { border-color: rgba(255,255,255,.36); }
 .panel.active { border: 1.5px solid color-mix(in srgb, var(--acc) 80%, transparent); box-shadow: 0 0 22px -6px color-mix(in srgb, var(--acc) 55%, transparent); }
+
+/* ═══ BOTÓN «PRUEBA 3 DÍAS» (mismo estilo que «Comprar») ═══ */
+.cta-prueba .cta-ico { color: var(--acc, #7cffb2); }
+
+/* ═══ «SELECCIONA VERSIÓN» (arriba del panel 01) ═══ */
+.ver-pick { position: absolute; z-index: 20; top: 66px; left: 24px;
+  opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity 420ms var(--ease), transform 420ms var(--ease); }
+.panel.active .ver-pick { opacity: 1; transform: none; pointer-events: auto; transition-delay: 380ms; }
+.vp-btn { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text);
+  padding: 8px 10px 8px 14px; border-radius: 12px; font: inherit;
+  border: 1px solid rgba(255,255,255,.18); background: rgba(0,0,0,.38); backdrop-filter: blur(10px);
+  transition: border-color 180ms var(--ease), background 180ms var(--ease); }
+.vp-btn:hover, .ver-pick.abierto .vp-btn { border-color: color-mix(in srgb, var(--acc) 70%, transparent); background: rgba(0,0,0,.5); }
+.vp-lbl { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.vp-s { display: none; }
+.vp-val { font-size: 14px; font-weight: 700; padding: 3px 9px; border-radius: 8px;
+  background: color-mix(in srgb, var(--acc) 18%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); }
+.vp-chev { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.ver-pick.abierto .vp-chev { transform: rotate(180deg); }
+.vp-menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 100%; width: max-content; max-width: 300px;
+  max-height: 232px; overflow-y: auto; overscroll-behavior: contain; padding: 6px;
+  background: #0c1016; border: 1px solid rgba(255,255,255,.16); border-radius: 14px;
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,.8);
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent; animation: vpIn .16s ease-out; }
+.vp-menu::-webkit-scrollbar { width: 6px; }
+.vp-menu::-webkit-scrollbar-thumb { background: rgba(255,255,255,.35); border-radius: 6px; }
+@keyframes vpIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.vp-op { display: grid; grid-template-columns: 1fr auto 16px; align-items: center; gap: 14px; width: 100%;
+  padding: 10px 10px 10px 12px; border: 0; border-radius: 10px; background: none; color: var(--text);
+  font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.vp-op + .vp-op { margin-top: 2px; }
+.vp-op:hover { background: rgba(255,255,255,.07); }
+.vp-op.on { background: color-mix(in srgb, var(--acc) 16%, transparent); }
+.vp-v { font-weight: 700; }
+.vp-p { font-weight: 700; color: rgba(234,240,255,.85); }
+.vp-p.gratis { color: #7cffb2; }
+.vp-ok { width: 16px; height: 16px; fill: none; stroke: var(--acc); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.vp-op.on .vp-ok { opacity: 1; }
+@media (max-width: 860px) {
+  .ver-pick { top: 14px; left: auto; right: 66px; }
+  .vp-l { display: none; } .vp-s { display: inline; }
+  .vp-menu { left: auto; right: 0; }
+  .cta-row .cta-prueba { flex-basis: 100%; }
+}
+
+/* Opciones de «Prueba 3 días»: icono del color del programa */
+.bm-actions .pr-op { justify-content: center; }
+.bm-actions .pr-op svg { color: var(--bma, #7cffb2); flex: none; }
 </style>
 </head>
 <body>
@@ -324,7 +373,8 @@ const DEFAULT_PANELS = [
 ─────────────────────────────────────────────────────────────── */
 const BUY_CONFIG = {
   email: "engineeringeyes68@gmail.com",
-  telegram: "https://t.me/+xT9picqsAUI5MDAx"
+  telegram: "https://t.me/+xT9picqsAUI5MDAx",
+  whatsapp: "https://whatsapp.com/channel/0029VbByGuk6xCSOmBe4Ki2P"   /* usado por «Prueba 3 días» */
 };
 
 /* ───────────────────────────────────────────────────────────────
@@ -369,6 +419,21 @@ function imgFallback(color) {
   );
 }
 
+/* ── Versiones del mismo programa (para «Selecciona versión») ──
+   Misma regla que el inicio: se agrupan por nombre sin la versión
+   ("GEO5 2027" y "GEO5 2026" → "geo5"), o por  familia: "..."  si
+   el programa la trae en catalogo.js. La más nueva va primero. */
+function familiaDe(c) {
+  if (c.familia) return String(c.familia).toLowerCase();
+  const w = String(c.nombre).trim().split(/\s+/);
+  return [w[0]].concat(w.slice(1).filter(x => !/\d|^β$/.test(x))).join(' ').toLowerCase();
+}
+function versionesDe(c) {
+  const f = familiaDe(c);
+  return (window.EE_CATALOGO || []).filter(x => familiaDe(x) === f).reverse()
+    .map(x => ({ llave: x.llave, version: String(x.version).replace(/^v/i, ''), gratis: x.gratis === true, pen: x.pen }));
+}
+
 function makeSW(c) {
   const img = i => (c.imgs && c.imgs[i]) || (c.lista && c.lista.img) || imgFallback(c.color);
   const req = c.requisitos || [
@@ -390,7 +455,9 @@ function makeSW(c) {
                rating: c.rating, resenas: c.resenas,
                product: c.nombre, urlGratis: c.urlGratis },
         ctaText: c.gratis ? (c.textoGratis || "Descargar gratis") : "Comprar",
-        ghostText: "Unirse", ghostUrl: BUY_CONFIG.telegram },   /* grupo de Telegram (BUY_CONFIG.telegram) */
+        ghostText: "Unirse", ghostUrl: BUY_CONFIG.telegram,
+        llave: c.llave, versiones: versionesDe(c),
+        prueba: c.prueba === true && !c.gratis },   /* botón «Prueba 3 días» (prueba: true en catalogo.js) */   /* grupo de Telegram (BUY_CONFIG.telegram) */
       { accent: c.color, bg: img(1),
         id: "02", title: "Novedades", pill: "Actualización", pillGhost: c.version,
         subtitle: c.vIntro || "Lo más reciente de esta versión.", specs: c.novedades,
@@ -622,6 +689,28 @@ CATALOGO.forEach(c => { SW_DETAIL[c.llave] = makeSW(c); });
     const ghost = p.ghostUrl
       ? `<a class="ghost-btn" href="${esc(p.ghostUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.ghostText||'')}</a>`
       : `<button class="ghost-btn" type="button">${esc(p.ghostText||'')}</button>`;
+    const ICO_RELOJ = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+    const prueba = p.prueba
+      ? `<a class="cta cta-prueba" href="#prueba" data-prueba="${i}">Prueba 3 días<span class="cta-ico" aria-hidden="true">${ICO_RELOJ}</span></a>`
+      : '';
+    const vers = (p.versiones || []);
+    const actual = vers.find(v => v.llave === p.llave);
+    const selector = (i === 0 && vers.length > 1 && actual)
+      ? `<div class="ver-pick">
+           <button type="button" class="vp-btn" aria-haspopup="listbox" aria-expanded="false">
+             <span class="vp-lbl"><span class="vp-l">Selecciona versión</span><span class="vp-s">Versión</span></span>
+             <b class="vp-val">${esc(actual.version)}</b>
+             <svg class="vp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+           </button>
+           <div class="vp-menu" role="listbox" hidden>
+             ${vers.map(v => `<button type="button" role="option" class="vp-op${v.llave === p.llave ? ' on' : ''}" data-k="${esc(v.llave)}" aria-selected="${v.llave === p.llave}">
+                 <span class="vp-v">${esc(v.version)}</span>
+                 <span class="vp-p${v.gratis ? ' gratis' : ''}">${v.gratis ? 'Gratis' : 'S/ ' + esc(v.pen)}</span>
+                 <svg class="vp-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+               </button>`).join('')}
+           </div>
+         </div>`
+      : '';
     return `
       <article class="panel${i===0?' active':''}" data-title="${esc(p.title)}" data-accent="${esc(p.accent)}" style="--bg: url('${esc(p.bg)}'); --acc: ${esc(p.accent)};">
         <div class="panel-bg" aria-hidden="true"></div>
@@ -640,8 +729,9 @@ CATALOGO.forEach(c => { SW_DETAIL[c.llave] = makeSW(c); });
               <div class="badges">${badges}</div>
             </div>
           </div>
-          <div class="cta-row">${cta}${ghost}</div>
+          <div class="cta-row">${cta}${ghost}${prueba}</div>
         </div>
+        ${selector}
         <button class="corner" type="button" aria-label="Open details"></button>
       </article>`;
   }).join('');
@@ -727,6 +817,53 @@ CATALOGO.forEach(c => { SW_DETAIL[c.llave] = makeSW(c); });
     if (proof) countUp(proof);
   }
 
+  /* ── «Prueba 3 días»: mismo estilo de ventana que la compra,
+       con 3 formas de pedirla: Telegram, correo y WhatsApp. ── */
+  function openPrueba(p) {
+    const accent  = p.accent || '#7cffb2';
+    const product = (p.buy && p.buy.product) || p.title || 'Software';
+    const asunto  = 'Prueba 3 días: ' + product;
+    const cuerpo  = 'Hola Engineering Eyes,\n\nQuiero solicitar la prueba de 3 días de: ' + product +
+                    '\n\nMi nombre:\nMi país:\n';
+    const mail    = 'mailto:' + BUY_CONFIG.email + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+    const I = {
+      tg: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.2 15.1c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.1 1.5 11.6c-1-.3-1.1-1 .2-1.5L20.6 2.9c.9-.3 1.6.2 1.3 1.4z"/></svg>',
+      mail: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>',
+      wa: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'
+    };
+    let back = document.querySelector('.bm-back');
+    if (!back) {
+      back = document.createElement('div');
+      back.className = 'bm-back';
+      document.body.appendChild(back);
+      back.addEventListener('click', e => { if (e.target === back) back.classList.remove('open'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') back.classList.remove('open'); });
+    }
+    back.innerHTML = `
+      <div class="bm-card" style="--bma:${esc(accent)}">
+        <div class="bm-step" data-step="1">
+          <span class="pill" style="border-color:${esc(accent)}">Prueba · 3 días</span>
+          <h3 class="bm-title">${esc(product)}</h3>
+          <p class="bm-sub">Pide tu acceso de prueba por 3 días. Elige por dónde quieres escribirnos:</p>
+          <div class="bm-actions col">
+            <a class="cta pr-op" target="_blank" rel="noopener noreferrer" href="${esc(BUY_CONFIG.telegram)}">${I.tg}&nbsp;Telegram</a>
+            <a class="cta pr-op" href="${esc(mail)}">${I.mail}&nbsp;Correo</a>
+            <a class="cta pr-op" target="_blank" rel="noopener noreferrer" href="${esc(BUY_CONFIG.whatsapp)}">${I.wa}&nbsp;WhatsApp</a>
+            <button class="ghost-btn" type="button" data-bm="close">Cancelar</button>
+          </div>
+        </div>
+      </div>`;
+    back.querySelector('[data-bm="close"]').addEventListener('click', () => back.classList.remove('open'));
+    back.classList.add('open');
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-prueba]');
+    if (!a) return;
+    e.preventDefault();
+    const p = panelsData[Number(a.getAttribute('data-prueba'))];
+    if (p) openPrueba(p);
+  });
+
   /* Abrir el modal al pulsar un botón Comprar (delegado). */
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-buy]');
@@ -735,6 +872,29 @@ CATALOGO.forEach(c => { SW_DETAIL[c.llave] = makeSW(c); });
     const p = panelsData[Number(a.getAttribute('data-buy'))];
     if (p && p.buy) openBuy(p);
   });
+
+  /* ── «Selecciona versión»: abre la ficha de la versión elegida ── */
+  (function () {
+    const pick = accEl.querySelector('.ver-pick');
+    if (!pick) return;
+    const btn = pick.querySelector('.vp-btn'), menu = pick.querySelector('.vp-menu');
+    const abrir = si => { menu.hidden = !si; btn.setAttribute('aria-expanded', si); pick.classList.toggle('abierto', si);
+      if (si) { const on = menu.querySelector('.on'); if (on) menu.scrollTop = on.offsetTop - menu.clientHeight / 2 + on.offsetHeight / 2; } };
+    pick.addEventListener('click', e => e.stopPropagation());   /* no activa ni cierra paneles */
+    btn.addEventListener('click', () => abrir(menu.hidden));
+    menu.addEventListener('click', e => {
+      const op = e.target.closest('.vp-op'); if (!op) return;
+      abrir(false);
+      if (op.classList.contains('on')) return;
+      const k = op.dataset.k;
+      /* Avisa a la página que contiene la ficha, para que la dirección
+         muestre el enlace de la nueva versión (?p=…). */
+      try { if (window.parent !== window) window.parent.postMessage({ tipo: 'ee-ficha', llave: k }, location.origin); } catch (er) {}
+      location.replace('accordion.html?sw=' + encodeURIComponent(k));
+    });
+    document.addEventListener('click', () => abrir(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
+  })();
 
   /* Animar el contador del panel cuando su tarjeta esté activa. */
   const runCounts = () => document.querySelectorAll('.panel.active [data-countup]').forEach(countUp);
