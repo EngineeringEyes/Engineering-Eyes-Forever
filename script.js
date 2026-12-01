@@ -772,6 +772,7 @@ document.querySelectorAll('.slide-bg[data-bg]').forEach(el => {
     overlay.classList.add('open');
     requestAnimationFrame(() => overlay.classList.add('visible'));
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('ficha-abierta');
     if (llaveValida(swKey)) marcarEnlace(swKey);
   }
   /* El buscador global del inicio abre las fichas con esto */
@@ -781,6 +782,7 @@ document.querySelectorAll('.slide-bg[data-bg]').forEach(el => {
     if (!overlay) return;
     overlay.classList.remove('visible');
     document.body.style.overflow = '';
+    document.body.classList.remove('ficha-abierta');
     setTimeout(() => { overlay.classList.remove('open'); window.scrollTo(0, savedScroll); }, 350);
     marcarEnlace(null);
   }
