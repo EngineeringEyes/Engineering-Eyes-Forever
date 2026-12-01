@@ -800,6 +800,12 @@ document.querySelectorAll('.slide-bg[data-bg]').forEach(el => {
       history.replaceState(history.state, '', u.pathname + u.search + u.hash);
     } catch (e) { /* navegador sin history: no pasa nada */ }
   }
+  /* Si dentro de la ficha se cambia de versión, la dirección se
+     actualiza con el enlace de la nueva versión. */
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || e.data.tipo !== 'ee-ficha') return;
+    if (overlay && overlay.classList.contains('open') && llaveValida(e.data.llave)) marcarEnlace(e.data.llave);
+  });
   const pedido = new URLSearchParams(location.search).get('p');
   if (llaveValida(pedido)) {
     const pre = document.querySelector('.preloader');
