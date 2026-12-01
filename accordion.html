@@ -175,7 +175,10 @@ body {
        barras cortas y el abierto crece hasta donde pida su contenido.
        Antes .stage llevaba `flex: 1` y eso anulaba su `height`, así que
        los 4 paneles se quedaban en 96px y el contenido (560px) no cabía. */
-    body { overflow: auto; }
+    /* El body es flex centrado: en móvil la ficha es más alta que la
+       pantalla y su parte de arriba quedaba cortada (sin poder subir).
+       Empezar arriba lo arregla. */
+    body { overflow: auto; align-items: flex-start; }
     .wrap  { height: auto; width: min(1200px, 100vw); padding: 10px 8px 20px; }
     .stage { flex: none; height: auto; border-radius: 14px; }
     .accordion { flex-direction: column; height: auto; }
