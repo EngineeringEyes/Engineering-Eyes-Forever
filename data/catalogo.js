@@ -160,6 +160,7 @@ window.EE_CATALOGO = [
     nBadges: ["Estable","Suite modular"],
     web: "https://www.finesoftware.es/geo5/",
     rating: 4.9, resenas: 38,
+    prueba: true,                   /* ← botón «Prueba 3 días» en la ficha (bórralo para quitarlo) */
     pen: 500, buyers: 10            /* ← EDITA: solo soles */
   },
   {
@@ -176,6 +177,7 @@ window.EE_CATALOGO = [
     nBadges: ["BIM","Sismo","Reportes"],
     web: "https://www.finesoftware.es/geo5/",
     rating: 4.8, resenas: 27,
+    prueba: true,                   /* ← botón «Prueba 3 días» en la ficha (bórralo para quitarlo) */
     pen: 900, buyers: 10            /* ← EDITA: solo soles */
   },
   {
@@ -194,6 +196,7 @@ window.EE_CATALOGO = [
     webNovedades: "https://www.finesoftware.eu/versions",
     web: "https://www.finesoftware.es/geo5/",
     rating: 4.9, resenas: 12,
+    prueba: true,                   /* ← botón «Prueba 3 días» en la ficha (bórralo para quitarlo) */
     pen: 900, buyers: 2             /* ← EDITA: solo soles (mismo precio que la 2026) */
   },
 
@@ -401,6 +404,7 @@ window.EE_CATALOGO = [
     webReq: "https://learning.cype.com/es/faq/requisitos-minimos-cype/",
     web: "https://www.cype.com",
     rating: 4.8, resenas: 24,
+    prueba: true,                   /* ← botón «Prueba 3 días» en la ficha (bórralo para quitarlo) */
     pen: 500, buyers: 10            /* ← EDITA: solo soles */
   },
   {
@@ -421,6 +425,7 @@ window.EE_CATALOGO = [
     webReq: "https://learning.cype.com/es/faq/requisitos-minimos-cype/",
     web: "https://www.cype.com",
     rating: 4.9, resenas: 41,
+    prueba: true,                   /* ← botón «Prueba 3 días» en la ficha (bórralo para quitarlo) */
     pen: 900, buyers: 3             /* ← EDITA: solo soles */
   },
   {
@@ -441,6 +446,7 @@ window.EE_CATALOGO = [
     webReq: "https://learning.cype.com/es/faq/requisitos-minimos-cype/",
     web: "https://www.cype.com",
     rating: 4.9, resenas: 12,
+    prueba: true,                   /* ← botón «Prueba 3 días» en la ficha (bórralo para quitarlo) */
     pen: 900, buyers: 2             /* ← EDITA: solo soles (mismo precio que la 2027.a) */
   },
 
