@@ -772,6 +772,7 @@ document.querySelectorAll('.slide-bg[data-bg]').forEach(el => {
     overlay.classList.add('open');
     requestAnimationFrame(() => overlay.classList.add('visible'));
     document.body.style.overflow = 'hidden';
+    if (llaveValida(swKey)) marcarEnlace(swKey);
   }
   /* El buscador global del inicio abre las fichas con esto */
   window.EE_ABRIR_FICHA = function (llave) { open(llave); };
@@ -781,6 +782,31 @@ document.querySelectorAll('.slide-bg[data-bg]').forEach(el => {
     overlay.classList.remove('visible');
     document.body.style.overflow = '';
     setTimeout(() => { overlay.classList.remove('open'); window.scrollTo(0, savedScroll); }, 350);
+    marcarEnlace(null);
+  }
+
+  /* ── Enlace directo a un programa ──────────────────────────────
+     https://engineeringeyes.github.io/Engineering-Eyes-Forever/?p=geo5-2027
+     abre la web con la ficha de ese programa YA abierta (sin la
+     pantalla de carga). Al pulsar «Regresar» se ve la tienda.
+     La llave es la de catalogo.js; si no existe, se muestra la web
+     normal. Mientras una ficha está abierta, la barra de direcciones
+     muestra su enlace (?p=…), listo para copiar y compartir.       */
+  function llaveValida(k) { return !!k && (window.EE_CATALOGO || []).some(c => c.llave === k); }
+  function marcarEnlace(k) {
+    try {
+      const u = new URL(location.href);
+      if (k) u.searchParams.set('p', k); else u.searchParams.delete('p');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* navegador sin history: no pasa nada */ }
+  }
+  const pedido = new URLSearchParams(location.search).get('p');
+  if (llaveValida(pedido)) {
+    const pre = document.querySelector('.preloader');
+    if (pre) pre.remove();                 /* directo a la ficha, sin esperar la carga */
+    open(pedido);
+  } else if (pedido) {
+    marcarEnlace(null);                    /* llave mal escrita: limpia la dirección */
   }
 
   const SELECTOR = '.sw-row[data-sw], a.sw-row[data-sw], .sw-card[data-sw], a.sw-card[data-sw], ' +
